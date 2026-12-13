@@ -19,6 +19,16 @@ macOS 端华为多屏协同 / 华为分享的兼容实现。安装包只通过 R
 
 - [互操作实现笔记（公开版）](docs/PROTOCOL-NOTES.md)：LAN 发现、NFC、BLE、Wi-Fi、SoftBus，以及投屏 / 键鼠 / 剪贴板 / 文件传输的实现记录、真机证据与已知限制。
 
+## 服务全部离线？
+
+先看 `~/Library/Application Support/MacManager/softbus-stdio.log`：
+
+- `[device-registration] stage=failed material=missingMaterial`：没放华为应用注册材料，按 release 说明放置后重启 App。
+- `[native-security] stage=host-assessed level=0` / `[native-registration] stage=security-policy-mismatch`：
+  这台 Mac 不满足安全基线，App 会拒绝启动多屏协同连接。需要 Apple Silicon + macOS 14+、
+  SIP 已启用（`csrutil status`）、已认证根卷已启用（`csrutil authenticated-root status`）、
+  FileVault 已开启（`fdesetup status`）。最常见的是 FileVault 没开。
+
 ## 说明
 
 - 本软件仅供**学习、技术交流与研究**使用，**严禁用于任何商业用途**。
