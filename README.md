@@ -6,13 +6,14 @@ macOS 端华为多屏协同 / 华为分享的兼容实现。安装包只通过 R
 
 请到 [Releases](https://github.com/suutaku/MacManager2/releases) 下载测试包。
 
-- **最新（2026-12-15h）：`v1.0-beta-20261215h`** —— **arm64 + x86_64 双包**，**自签名证书 `John's Team`**（无 Apple 开发者证书、不含 Finder 扩展）；
-  修复 ad-hoc 每次更新后本地网络权限被重置导致连不上手机的问题（自签名证书把权限绑定到证书，更新后授权保留）；
-  保留手机蓝牙/Wi-Fi 重启后可重连、连接失败自动重试、优先用手机最新广播、更新后自动启动、设置窗口 Dock 图标、手动语言切换、登录时启动、缩放抖动修复、手机→Mac 拖拽恢复等。
+- **最新（2026-12-15i）：`v1.0-beta-20261215i`** —— **arm64 + x86_64 双包**，**自签名证书 `John's Team`**（无 Apple 开发者证书、不含 Finder 扩展）；
+  **手机 → Mac 拖拽改走手机的 hmdfs（DFS）按页读取原文件**（文件管理与相册都支持；失败或目录自动回退 DFile 接收）；
+  修复拖拽元数据首次读取偶尔 malformed 后整条连接都拒绝拖拽的问题（现在会重试）；
+  保留自签名签名（更新不再重置本地网络权限）、手机蓝牙/Wi-Fi 重启后可重连、连接失败自动重试、优先用手机最新广播、更新后自动启动、设置窗口 Dock 图标、手动语言切换、登录时启动、缩放抖动修复等。
 - 更早的 release 已全部删除（它们使用了不应用于公开发布的开发者证书签名）。
 - 签名说明：`Authority=John's Team`，`TeamIdentifier=not set`，未做 Apple 公证；首次打开需右键 → 打开（或 `xattr -dr com.apple.quarantine /Applications/MacManager.app`）；不含 Finder 扩展（Finder 右键发送不可用）；**从 ad-hoc 版本升级到本版会再问一次本地网络权限**，之后更新不再重复授权。
 
-> ⚠️ **Intel（x86_64）版尚未在 Intel 真机测试**，仅完成构建、ad-hoc 签名与 Rosetta 冒烟检查，
+> ⚠️ **Intel（x86_64）版尚未在 Intel 真机测试**，仅完成构建、签名与 Rosetta 冒烟检查，
 > 可能无法正常运行。有 Apple Silicon 设备请优先使用 arm64 版。
 
 ## 文档
