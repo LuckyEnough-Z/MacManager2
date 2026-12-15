@@ -6,10 +6,9 @@ macOS 端华为多屏协同 / 华为分享的兼容实现。安装包只通过 R
 
 请到 [Releases](https://github.com/suutaku/MacManager2/releases) 下载测试包。
 
-- **最新（2026-12-15k）：`v1.0-beta-20261215k`** —— **arm64 + x86_64 双包**，**自签名证书 `John's Team`**（无 Apple 开发者证书、不含 Finder 扩展）；
-  **升级后不再丢失「本地网络」权限**（固定主程序/辅助程序 LC_UUID + 被拒时弹提示并可打开系统设置）；
-  **修复 Downloads/Desktop/Documents 等受保护目录文件粘贴失败**（DFS 校验不把首次授权的 ctime 变化当修改）；
-  保留 Mac → 手机文件粘贴、手机 → Mac DFS 接收与拖拽、自签名签名（更新不再重置本地网络权限）、蓝牙/Wi-Fi 重启后可重连、连接失败自动重试、优先用手机最新广播、更新后自动启动、设置窗口 Dock 图标、手动语言切换、登录时启动、缩放抖动修复等。
+- **最新（2026-12-15l）：`v1.0-beta-20261215l`** —— **arm64 + x86_64 双包（DMG 与 zip 形式的 .app 均可下载）**，**自签名证书 `John's Team`**（无 Apple 开发者证书、不含 Finder 扩展）；
+  **诊断版本**：手机通过局域网认证后打开多屏协同业务通道被拒时，日志记录具体原因（`opening-rejected reason=primary|admission|admission-state`、`peer-match-rejected reason=enabled|identity|context|dead|p2p`），用于定位“首次连接完成不了/看不到设备”的问题；
+  保留 20261215k 的本地网络权限跨升级保留、受保护目录文件粘贴修复、Mac → 手机文件粘贴、手机 → Mac DFS 接收与拖拽等。
 - 更早的 release 已全部删除（它们使用了不应用于公开发布的开发者证书签名）。
 - 签名说明：`Authority=John's Team`，`TeamIdentifier=not set`，未做 Apple 公证；首次打开需右键 → 打开（或 `xattr -dr com.apple.quarantine /Applications/MacManager.app`）；不含 Finder 扩展（Finder 右键发送不可用）；**从 ad-hoc 版本升级到本版会再问一次本地网络权限**，之后更新不再重复授权。
 
