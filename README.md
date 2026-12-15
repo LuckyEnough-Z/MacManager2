@@ -6,10 +6,10 @@ macOS 端华为多屏协同 / 华为分享的兼容实现。安装包只通过 R
 
 请到 [Releases](https://github.com/suutaku/MacManager2/releases) 下载测试包。
 
-- **最新（2026-12-15i）：`v1.0-beta-20261215i`** —— **arm64 + x86_64 双包**，**自签名证书 `John's Team`**（无 Apple 开发者证书、不含 Finder 扩展）；
-  **手机 → Mac 拖拽改走手机的 hmdfs（DFS）按页读取原文件**（文件管理与相册都支持；失败或目录自动回退 DFile 接收）；
-  修复拖拽元数据首次读取偶尔 malformed 后整条连接都拒绝拖拽的问题（现在会重试）；
-  保留自签名签名（更新不再重置本地网络权限）、手机蓝牙/Wi-Fi 重启后可重连、连接失败自动重试、优先用手机最新广播、更新后自动启动、设置窗口 Dock 图标、手动语言切换、登录时启动、缩放抖动修复等。
+- **最新（2026-12-15j）：`v1.0-beta-20261215j`** —— **arm64 + x86_64 双包**，**自签名证书 `John's Team`**（无 Apple 开发者证书、不含 Finder 扩展）；
+  **Mac → 手机文件粘贴（剪贴板）**：Mac 上复制文件，手机粘贴即可收到（手机通过 DFS 设备视图看到 Mac 导出的文件，经 DBinder 远程 SA 请求，Mac 用 SoftBus UDP FILE 会话 + nstackx DFile 推送，传完才返回结果）；
+  **修复「文件中转站 → 发送到附近设备」发送入口在自签名包下变灰**（Finder 扩展 mailbox 改为可选）；
+  保留手机 → Mac DFS 接收与拖拽、自签名签名（更新不再重置本地网络权限）、手机蓝牙/Wi-Fi 重启后可重连、连接失败自动重试、优先用手机最新广播、更新后自动启动、设置窗口 Dock 图标、手动语言切换、登录时启动、缩放抖动修复等。
 - 更早的 release 已全部删除（它们使用了不应用于公开发布的开发者证书签名）。
 - 签名说明：`Authority=John's Team`，`TeamIdentifier=not set`，未做 Apple 公证；首次打开需右键 → 打开（或 `xattr -dr com.apple.quarantine /Applications/MacManager.app`）；不含 Finder 扩展（Finder 右键发送不可用）；**从 ad-hoc 版本升级到本版会再问一次本地网络权限**，之后更新不再重复授权。
 
