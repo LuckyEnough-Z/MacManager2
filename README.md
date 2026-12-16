@@ -6,10 +6,11 @@ macOS 端华为多屏协同 / 华为分享的兼容实现。安装包只通过 R
 
 请到 [Releases](https://github.com/suutaku/MacManager2/releases) 下载测试包。
 
-- **最新（2026-12-16d）：`v1.0-beta-20261216d`** —— **arm64 + x86_64 双包（DMG 与 zip 形式的 .app 均可下载）**，**自签名证书 `John's Team`**（无 Apple 开发者证书、不含 Finder 扩展）；
-  **BLE 华为分享**：手机开热点、Mac 连手机热点（局域网发现不可用）时，手机「华为分享」也可发现这台 Mac 并通过 BLE 发送文件到「下载」；同一局域网下原有华为分享保持可用；
-  **首次配对修复**：BLE 认证完成后手机断开 BLE、再通过局域网广播端点时，不再因首次配对 bootstrap 失效而被静默拒绝（`matched=false`）；新增 `code=disabled`、候选 host/port、拨号目标与 announce 本机 IP 诊断；
-  保留 20261216c 的文件中转站四边吸附、网络切换修复、菜单栏「华为分享」、设置 → 环境检测，以及双向拖拽/剪贴板、Mac → 手机文件粘贴、手机 → Mac DFS 接收等全部既有功能。
+- **最新（2026-12-16f）：`v1.0-beta-20261216f`** —— **arm64 + x86_64 双包（DMG 与 zip 形式的 .app 均可下载）**，**自签名证书 `John's Team`**（无 Apple 开发者证书、不含 Finder 扩展）；
+  **环境检测**：新增 VPN / 代理 TUN「增强模式」识别（接管默认/局域网路由、198.18.0.0/15 Fake-IP 网段），设置页提示具体接口与原因；
+  **投屏功耗优化**：硬件解码改为原生 NV12 输出，去掉每帧 UI 刷新，未就绪/遮挡时丢帧，worker 轮询改为事件驱动；
+  **设置**：多屏协同新增「投屏窗口始终置顶」开关；
+  保留 20261216d 的热点 BLE 华为分享、首次配对 LAN 发现修复，以及文件中转站、菜单栏「华为分享」、环境检测、双向拖拽/剪贴板、Mac → 手机文件粘贴、手机 → Mac DFS 接收等全部既有功能。
 - 更早的 release 已全部删除（它们使用了不应用于公开发布的开发者证书签名）。
 - 签名说明：`Authority=John's Team`，`TeamIdentifier=not set`，未做 Apple 公证；首次打开需右键 → 打开（或 `xattr -dr com.apple.quarantine /Applications/MacManager.app`）；不含 Finder 扩展（Finder 右键发送不可用）；**从 ad-hoc 版本升级到本版会再问一次本地网络权限**，之后更新不再重复授权。
 
