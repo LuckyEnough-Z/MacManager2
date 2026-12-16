@@ -6,10 +6,10 @@ macOS 端华为多屏协同 / 华为分享的兼容实现。安装包只通过 R
 
 请到 [Releases](https://github.com/suutaku/MacManager2/releases) 下载测试包。
 
-- **最新（2026-12-16b）：`v1.0-beta-20261216b`** —— **arm64 + x86_64 双包（DMG 与 zip 形式的 .app 均可下载）**，**自签名证书 `John's Team`**（无 Apple 开发者证书、不含 Finder 扩展）；
-  **菜单栏新增「华为分享」**：点击直接打开设备发现窗口，把文件从 Finder 拖到手机图标上即发送（设备列表居中排列）；
-  **设置 → 环境检测**：系统版本、Apple Silicon、SIP、SSV、FileVault、辅助功能/输入监控/蓝牙/本地网络、系统代理/加速器逐项检查与一键打开系统设置；
-  保留 20261215m 的 Mac → 手机拖拽修复、双向拖拽与双向剪贴板、Mac → 手机文件粘贴、手机 → Mac DFS 接收、本地网络权限跨升级保留、受保护目录文件粘贴修复等。
+- **最新（2026-12-16c）：`v1.0-beta-20261216c`** —— **arm64 + x86_64 双包（DMG 与 zip 形式的 .app 均可下载）**，**自签名证书 `John's Team`**（无 Apple 开发者证书、不含 Finder 扩展）；
+  **文件中转站**：鼠标拖拽标签或标题吸附到屏幕四边（上/下为横排），展开/收起缓动动画；
+  **网络切换修复**：切网络后不再拨旧地址，autonet 广播加默认网关单播；新增发现诊断日志；
+  保留 20261216b 的菜单栏「华为分享」与设置 → 环境检测，以及双向拖拽/剪贴板、Mac → 手机文件粘贴、手机 → Mac DFS 接收等全部既有功能。
 - 更早的 release 已全部删除（它们使用了不应用于公开发布的开发者证书签名）。
 - 签名说明：`Authority=John's Team`，`TeamIdentifier=not set`，未做 Apple 公证；首次打开需右键 → 打开（或 `xattr -dr com.apple.quarantine /Applications/MacManager.app`）；不含 Finder 扩展（Finder 右键发送不可用）；**从 ad-hoc 版本升级到本版会再问一次本地网络权限**，之后更新不再重复授权。
 
