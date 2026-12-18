@@ -6,13 +6,18 @@ macOS 端华为多屏协同和华为分享的兼容实现。本仓库只提供�
 
 **[MacManager v1.0.0 正式版](https://github.com/suutaku/MacManager2/releases/tag/v1.0.0)** · 2026 年 12 月 18 日
 
-[下载 Apple Silicon 版 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.0/MacManager-1.0.0-arm64.zip) · [SHA-256 校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.0/SHA256SUMS.txt) · [历史版本](https://github.com/suutaku/MacManager2/releases)
+| Mac 类型 | 安装镜像 | 应用压缩包 | SHA-256 校验文件 |
+| --- | --- | --- | --- |
+| Apple Silicon | [arm64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.0/MacManager-1.0.0-arm64.dmg) | [arm64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.0/MacManager-1.0.0-arm64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.0/SHA256SUMS-1.0.0.txt) |
+| Intel | [x86_64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.0/MacManager-1.0.0-x86_64.dmg) | [x86_64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.0/MacManager-1.0.0-x86_64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.0/SHA256SUMS-1.0.0-x86_64.txt) |
+
+[历史版本](https://github.com/suutaku/MacManager2/releases)
 
 本版改善了视频播放时切换窗口和点击投屏画面的流畅度，合并了钥匙串条目，减少重装时重复授权的次数。
 
-**测试版用户请手动升级。** 退出旧版，解压下载的 ZIP，将 MacManager.app 拖入「应用程序」并替换旧版。启动后会自动清理已验证的旧版注册文件和对应的旧钥匙串条目。如需保留原件，请在启动前另行备份。详见[升级说明](https://github.com/suutaku/MacManager2/releases/tag/v1.0.0)。
+**测试版用户请手动升级。** 退出旧版，打开 DMG 或解压 ZIP，将 MacManager.app 拖入「应用程序」并替换旧版。启动后会自动清理已验证的旧版注册文件和对应的旧钥匙串条目。如需保留原件，请在启动前另行备份。详见[升级说明](https://github.com/suutaku/MacManager2/releases/tag/v1.0.0)。
 
-安装包使用 John's Team 自签名证书，未经 Apple 公证，不含 Finder 扩展。文件收发辅助程序要求 macOS 26 或更高版本。较早系统即使能打开主程序，也可能无法使用分享或投屏。
+安装包使用 John's Team 自签名证书，未经 Apple 公证，不含 Finder 扩展。Apple Silicon 版的文件收发辅助程序要求 macOS 26 或更高版本。Intel 版尚未在 Intel Mac 真机上测试，部分协同功能需要 Apple Silicon 和相应的系统安全配置。
 
 ## 登录和授权
 
