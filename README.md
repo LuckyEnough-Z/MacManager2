@@ -4,20 +4,20 @@ macOS 端华为多屏协同和华为分享的兼容实现。本仓库只提供�
 
 ## 下载
 
-**[MacManager v1.0.1 正式版](https://github.com/suutaku/MacManager2/releases/tag/v1.0.1)** · 2026 年 12 月 18 日
+**[MacManager v1.0.2 正式版](https://github.com/suutaku/MacManager2/releases/tag/v1.0.2)** · 2026 年 12 月 18 日
 
 | Mac 类型 | 安装镜像 | 应用压缩包 | SHA-256 校验文件 |
 | --- | --- | --- | --- |
-| Apple Silicon | [arm64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.1/MacManager-1.0.1-arm64.dmg) | [arm64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.1/MacManager-1.0.1-arm64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.1/SHA256SUMS-1.0.1.txt) |
-| Intel | [x86_64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.1/MacManager-1.0.1-x86_64.dmg) | [x86_64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.1/MacManager-1.0.1-x86_64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.1/SHA256SUMS-1.0.1-x86_64.txt) |
+| Apple Silicon | [arm64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.2/MacManager-1.0.2-arm64.dmg) | [arm64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.2/MacManager-1.0.2-arm64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.2/SHA256SUMS-1.0.2.txt) |
+| Intel | [x86_64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.2/MacManager-1.0.2-x86_64.dmg) | [x86_64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.2/MacManager-1.0.2-x86_64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.2/SHA256SUMS-1.0.2-x86_64.txt) |
 
 [历史版本](https://github.com/suutaku/MacManager2/releases)
 
-本版减少了投屏时点击菜单栏图标、打开设置和切换窗口引起的画面停顿，并改善了从 Windows 传到 Mac 的授权文件导入。
+投屏播放视频时，打开设置或文件中转站，画面和声音可以继续播放。手机有多个活跃的剪贴板空间时，MacManager 只与连接时确认的手机用户同步。
 
-**从旧版升级**  在应用内检查更新。1.0.0 用户会看到 1.0.1，使用日期版本号的测试版用户会看到 20261218b。两者安装后均为 1.0.1。若仍提示已是最新，请从上方下载并替换旧应用。
+**从旧版升级**　请在应用内检查更新。1.0.0 和 1.0.1 用户会看到 1.0.2，旧测试版用户会看到 20261218c。安装后均为 1.0.2。若仍提示已是最新，请从上方下载并替换旧应用。
 
-从旧测试版首次升级时，应用会自动清理经校验的旧注册文件和对应的旧钥匙串条目。如需保留原件，请在升级前备份。详见[升级说明](https://github.com/suutaku/MacManager2/releases/tag/v1.0.1)。
+从旧测试版首次升级时，应用会自动清理经校验的旧注册文件和对应的旧钥匙串条目。如需保留原件，请在升级前备份。详见[升级说明](https://github.com/suutaku/MacManager2/releases/tag/v1.0.2)。
 
 安装包使用 John's Team 自签名证书，未经 Apple 公证，不含 Finder 扩展。Apple Silicon 版的文件收发辅助程序要求 macOS 26 或更高版本。Intel 版尚未在 Intel Mac 真机上测试，部分协同功能需要 Apple Silicon 和相应的系统安全配置。
 
