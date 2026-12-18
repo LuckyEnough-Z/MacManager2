@@ -1,35 +1,32 @@
 # MacManager2
 
-macOS 端华为多屏协同 / 华为分享的兼容实现。安装包只通过 Releases 分发，本仓库不包含源码。
+macOS 端华为多屏协同和华为分享的兼容实现。本仓库只提供公开文档和安装包，源码不公开。
 
 ## 下载
 
-**最新测试版 [v1.0-beta-20261218a](https://github.com/suutaku/MacManager2/releases/tag/v1.0-beta-20261218a)** · 2026 年 12 月 18 日
+**[MacManager v1.0.0 正式版](https://github.com/suutaku/MacManager2/releases/tag/v1.0.0)** · 2026 年 12 月 18 日
 
-| Mac 类型 | 安装镜像 | 应用压缩包 |
-| --- | --- | --- |
-| Apple Silicon | [arm64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0-beta-20261218a/MacManager-1.0-beta-20261218a-arm64.dmg) | [arm64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0-beta-20261218a/MacManager-1.0-beta-20261218a-arm64.zip) |
-| Intel | [x86_64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0-beta-20261218a/MacManager-1.0-beta-20261218a-x86_64.dmg) | [x86_64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0-beta-20261218a/MacManager-1.0-beta-20261218a-x86_64.zip) |
+[下载 Apple Silicon 版 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.0/MacManager-1.0.0-arm64.zip) · [SHA-256 校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.0/SHA256SUMS.txt) · [历史版本](https://github.com/suutaku/MacManager2/releases)
 
-本版修复了剪贴板或元数据异常导致的投屏中断。投屏窗口会分别记住横屏和竖屏的大小与位置。切回投屏时，第一次点击会在窗口获得焦点后送达手机。滚轮单次滑动距离和侧边导航条的触发范围也已缩小。
+本版改善了视频播放时切换窗口和点击投屏画面的流畅度，合并了钥匙串条目，减少重装时重复授权的次数。
 
-安装包使用 John's Team 自签名证书，未经 Apple 公证，不含 Finder 扩展。升级前请先退出旧版。完整更新说明、已知限制和校验值见 [发布页](https://github.com/suutaku/MacManager2/releases/tag/v1.0-beta-20261218a)，也可查看[历史版本](https://github.com/suutaku/MacManager2/releases)。
+**测试版用户请手动升级。** 退出旧版，解压下载的 ZIP，将 MacManager.app 拖入「应用程序」并替换旧版。启动后会自动清理已验证的旧版注册文件和对应的旧钥匙串条目。如需保留原件，请在启动前另行备份。详见[升级说明](https://github.com/suutaku/MacManager2/releases/tag/v1.0.0)。
 
-> Apple Silicon 版部分动态库以 macOS 26 为最低构建版本，较旧系统的兼容性尚未验证。Intel 版尚未完成 Intel 真机测试。
+安装包使用 John's Team 自签名证书，未经 Apple 公证，不含 Finder 扩展。文件收发辅助程序要求 macOS 26 或更高版本。较早系统即使能打开主程序，也可能无法使用分享或投屏。
+
+## 登录和授权
+
+- 登录华为账号后即可使用华为分享和文件中转站，试用不限时。
+- 多屏协同需要 Level 2 或 Level 3 授权。请在设置的账号页面复制申请码，向签发人申请与当前账号和 Mac 匹配的授权文件，再点击「导入授权文件」。设备仍需完成注册和信任配对。
+- 请勿公开分享申请码、授权文件、登录凭据或完整日志。
 
 ## 文档
 
-- [互操作实现笔记（公开版）](docs/PROTOCOL-NOTES.md)：LAN 发现、NFC、BLE、Wi-Fi、SoftBus，以及投屏 / 键鼠 / 剪贴板 / 文件传输的实现记录、真机证据与已知限制。
+[互操作实现笔记（公开版）](docs/PROTOCOL-NOTES.md) 记录了设备发现、投屏、键鼠、剪贴板与文件传输的实现和已知限制。
 
-## 服务全部离线？
+## 无法连接设备时
 
-先看 `~/Library/Application Support/MacManager/softbus-stdio.log`：
-
-- `[device-registration] stage=failed material=missingMaterial`：缺少华为应用注册材料。请检查设备注册配置后重启 App。
-- `[native-security] stage=host-assessed level=0` / `[native-registration] stage=security-policy-mismatch`：
-  这台 Mac 不满足安全基线，App 会拒绝启动多屏协同连接。需要 Apple Silicon + macOS 14+、
-  SIP 已启用（`csrutil status`）、已认证根卷已启用（`csrutil authenticated-root status`）、
-  FileVault 已开启（`fdesetup status`）。最常见的是 FileVault 没开。
+先确认已登录并取得对应授权，再检查本地网络和蓝牙权限。若日志 `~/Library/Application Support/MacManager/softbus-stdio.log` 中出现 `security-policy-mismatch`，请检查 SIP、已认证根卷与 FileVault 是否已启用。
 
 ## 说明
 
